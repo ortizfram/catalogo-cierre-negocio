@@ -218,6 +218,8 @@ next.forEach(([name,price,category,description,nums])=>{id++;a.push({id,code:'H-
    const p={...original,id,code:'H-'+String(id).padStart(3,'0'),photoOrigin:'documento',photoPending:false};
    if(map[original.id])edit(id,p);else all.push(p);
  }
+ // Ajuste final: todos los espejos disponibles a $25.000 por unidad.
+ for(const p of all){if(/\bespejo\b/i.test(p.name||'')){p.price=25000;p.priceLabel='Precio por unidad';p.priceNote='$25.000 por espejo. Consultar disponibilidad.';}}
  // Mantener las fichas antiguas de otros productos y sus precios.
  const pool=all.find(p=>p.id===64);if(pool&&pool.images[0])document.querySelector('.pool-photo').style.backgroundImage='url("'+pool.images[0]+'")';
  const btn=document.getElementById('jacuzziFicha');
